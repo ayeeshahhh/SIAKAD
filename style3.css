@@ -1,0 +1,160 @@
+    body{
+        margin:0;
+        font-family:"Poppins", sans-serif;
+        background:url("gambar1.png") center/cover no-repeat fixed;
+        }
+    /* NAVBAR */
+    .navbar{
+            width:100%;
+            padding:15px 40px;
+            background:rgba(255,255,255,0.7);
+            backdrop-filter:blur(8px);
+            display:flex;
+            justify-content:center;
+            gap:300px;
+            align-items:center;
+            position:fixed;
+            top:0;
+            left:0;
+            z-index:1000;
+            border-bottom:2px solid rgba(109,109,255,0.25);
+        }
+        .navbar .logo{
+            font-size:22px;
+            font-weight:600;
+            color:#3b3bbf;
+        }
+        .navbar ul{
+            list-style:none;
+            display:flex;
+            gap:25px;
+        }
+        .navbar ul li a{
+            text-decoration:none;
+            font-size:15px;
+            color:#333;
+            font-weight:500;
+            padding:8px 16px;
+            border-radius:12px;
+            transition:0.25s;
+        }
+        .navbar ul li a:hover{
+            background:#6d6dff;
+            color:white;
+        }
+
+        .container{
+        max-width:1100px;
+        margin:130px auto;
+        background:rgba(255,255,255,0.75);
+        backdrop-filter:blur(10px);
+        padding:35px 40px;
+        border-radius:20px;
+        border:2px solid rgba(109,109,255,0.4);
+        box-shadow:0 8px 25px rgba(0,0,0,0.15);
+        }
+
+
+        .add-box{
+        margin-top:20px;
+        display:flex;
+        gap:15px;
+        }
+        .add-box select{
+        flex:1;
+        padding:12px;
+        border-radius:12px;
+        border:1px solid #ccc;
+        background:white;
+        }
+
+
+        .krs-table{
+        width:100%;
+        margin-top:25px;
+        border-collapse:collapse;
+        }
+        .krs-table th{
+        background:#6d6dff;
+        color:white;
+        padding:12px;
+        }
+        .krs-table td{
+        padding:12px;
+        background:rgba(255,255,255,0.85);
+        border-bottom:1px solid #ddd;
+        }
+
+
+        .btn-add{
+        background:#6d6dff;
+        color:white;
+        padding:10px 18px;
+        border:none;
+        border-radius:12px;
+        cursor:pointer;
+        font-weight:600;
+        transition:0.3s;
+        }
+        .btn-add:hover{
+        transform:translateY(-3px);
+        box-shadow:0 6px 12px rgba(109,109,255,0.4);
+        }
+
+
+        .remove-btn{
+        background:#ff4d4d;
+        color:white;
+        padding:8px 14px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        }
+
+
+        .total-sks{
+        margin-top:20px;
+        font-size:20px;
+        font-weight:600;
+        color:#3b3bbf;
+        }
+
+        .btn-download {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #6d6dff;  /* biru elegan */
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 500;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-download:hover {
+        background: #1565c0; /* biru lebih gelap saat hover */
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+        }
+
+        .btn-save {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #6d6dff;  /* biru elegan */
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 500;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-save:hover {
+        background: #1565c0; /* biru lebih gelap saat hover */
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+        }

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAKAD | Upload RPS</title>
+
+<style>
+/* ======== GLOBAL STYLE ======== */
+body{
+    margin:0;
+    font-family:"Poppins", sans-serif;
+    background:url("gambar1.png") center/cover no-repeat fixed;
+}
+
+/* ======== NAVBAR ======== */
+.navbar{
+    width:100%;
+    padding:15px 40px;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(8px);
+    display:flex;
+    justify-content:center;
+    gap:300px;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    border-bottom:2px solid rgba(109,109,255,0.25);
+}
+.navbar .logo{
+    font-size:22px;
+    font-weight:600;
+    color:#6d6dff;
+}
+.navbar ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+.navbar ul li a{
+    text-decoration:none;
+    font-size:15px;
+    color:#333;
+    font-weight:500;
+    padding:8px 16px;
+    border-radius:12px;
+    transition:0.25s;
+}
+.navbar ul li a:hover,
+.navbar ul li a.active{
+    background:#6d6dff;
+    color:white;
+}
+
+/* ======== CONTAINER ======== */
+.container{
+    max-width:1100px;
+    margin:130px auto;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
+    padding:35px 40px;
+    border-radius:20px;
+    border:2px solid rgba(109,109,255,0.4);
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* ======== JUDUL ======== */
+h2{
+    margin-top:0;
+    color:#6d6dff;
+    font-size:24px;
+    font-weight:700;
+}
+
+/* ======== FORM ======== */
+label{
+    font-weight:600;
+    display:block;
+    margin-bottom:8px;
+}
+
+select, input[type="file"]{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-bottom:20px;
+    background:white;
+}
+
+button{
+    padding:10px 18px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    color:white;
+    background:#6d6dff;
+    transition:0.2s;
+}
+button:hover{
+    background:#6d6dff;
+}
+
+/* ======== LIST RPS ======== */
+.rps-card{
+    background:white;
+    border:1px solid #e6eefc;
+    border-radius:12px;
+    padding:15px;
+    margin-top:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 10px rgba(2,40,90,0.05);
+}
+.rps-card span{
+    font-weight:600;
+}
+.rps-card a{
+    text-decoration:none;
+    color:#1e88e5;
+    font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">SIAKAD | DOSEN</div>
+    <ul>
+        <li><a href="dosen-inputnilai.html">Input Nilai</a></li>
+        <li><a href="dosen-uploadrps.html">Upload RPS</a></li>
+        <li><a href="dosen-profil.html">Profil</a></li>
+        <li><a href="dosen-dashboard.html">Logout</a></li>
+    </ul>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+    <h2>Upload RPS Mata Kuliah</h2>
+
+    <label>Pilih Mata Kuliah</label>
+    <select id="mk"></select>
+
+    <label>File RPS (PDF)</label>
+    <input type="file" id="fileRPS" accept="application/pdf">
+
+    <button onclick="uploadRPS()">Upload RPS</button>
+
+    <h2 style="margin-top:30px;">Daftar RPS</h2>
+    <div id="listRPS"></div>
+</div>
+
+<script>
+const dosen = JSON.parse(localStorage.getItem("dataDosen")) || {
+    matkul:["PID","IMK","RPL"]
+};
+
+let dataRPS = JSON.parse(localStorage.getItem("dataRPS")) || [];
+
+const mkSelect = document.getElementById("mk");
+const listRPS = document.getElementById("listRPS");
+
+/* isi MK */
+dosen.matkul.forEach(mk=>{
+    mkSelect.innerHTML += `<option value="${mk}">${mk}</option>`;
+});
+
+function uploadRPS(){
+    const mk = mkSelect.value;
+    const file = document.getElementById("fileRPS").files[0];
+    if(!file){
+        alert("Pilih file RPS terlebih dahulu");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(){
+        dataRPS.push({
+            mk,
+            nama:file.name,
+            file:reader.result
+        });
+        localStorage.setItem("dataRPS", JSON.stringify(dataRPS));
+        tampilkanRPS();
+        alert("RPS berhasil diupload");
+    };
+    reader.readAsDataURL(file);
+}
+
+function tampilkanRPS(){
+    listRPS.innerHTML = "";
+    dataRPS.forEach(rps=>{
+        listRPS.innerHTML += `
+        <div class="rps-card">
+            <span>${rps.mk} - ${rps.nama}</span>
+            <a href="${rps.file}" download>Download</a>
+        </div>`;
+    });
+}
+
+tampilkanRPS();
+</script>
+
+</body>
+</html>

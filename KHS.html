@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kartu Hasil Studi (KHS)</title>
+    <link rel="stylesheet" href="style4.css" />
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">SIAKAD</div>
+    <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="KRS.html">KRS</a></li>
+        <li><a href="KHS.html" class="active">KHS</a></li>
+        <li><a href="RPS.html">RPS</a></li>
+        <li><a href="profil-sukses.html">Profile</a></li>
+    </ul>
+</div>
+
+<div class="container">
+    <h2>Kartu Hasil Studi (KHS)</h2>
+    <p>Hasil studi mahasiswa berdasarkan mata kuliah yang diambil di KRS.</p>
+
+    <div class="table-wrapper">
+        <table class="khs-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Kode MK</th>
+                    <th>Nama Mata Kuliah</th>
+                    <th>SKS</th>
+                    <th>Nilai</th>
+                    <th>Bobot</th>
+                </tr>
+            </thead>
+            <tbody id="khsBody"></tbody>
+        </table>
+    </div>
+
+    <div class="khs-summary">
+        <div>Total SKS: <strong id="totalSKS">0</strong></div>
+        <div>IPS: <strong id="ips">0.00</strong></div>
+    </div>
+
+    <div class="khs-buttons">
+        <button onclick="window.print()" class="btn-print">Cetak KHS</button>
+    </div>
+</div>
+
+<script src="KHS.js"></script>
+</body>
+</html>

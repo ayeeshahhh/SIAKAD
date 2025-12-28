@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard SIAKAD</title>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css">
+
+    
+</head>
+<body>
+
+    
+    <div class="navbar">
+        <div class="logo">SIAKAD</div>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="KRS.html">KRS</a></li>
+            <li><a href="#">KHS</a></li>
+            <li><a href="RPS.html">RPS</a></li>
+            <li><a href="profil-sukses.html">Profile</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+
+        
+        <div class="card">
+            <h2>Selamat Datang di SIAKAD</h2>
+
+            <div class="carousel">
+                <img src="gambar1.jpg" alt="slide1">
+                <img src="gambar2.jpg" alt="slide2">
+                <img src="gambar3.jpg" alt="slide3">
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+    // Jika belum pernah isi profil, paksa ke halaman edit
+    if (!localStorage.getItem("profilMahasiswa")) {
+        window.location.href = "edit-profil.html";
+    }
+</script>
+</body>
+</html>

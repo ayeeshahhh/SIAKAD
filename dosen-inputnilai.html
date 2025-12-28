@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Input Nilai Dosen</title>
+
+<style>
+/* ======== GLOBAL ======== */
+body{
+    margin:0;
+    font-family:"Poppins", sans-serif;
+    background:url("gambar1.png") center/cover no-repeat fixed;
+}
+
+/* ======== NAVBAR ======== */
+.navbar{
+    width:100%;
+    padding:15px 40px;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(8px);
+    display:flex;
+    justify-content:center;
+    gap:300px;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    border-bottom:2px solid rgba(109,109,255,0.25);
+}
+
+.navbar .logo{
+    font-size:22px;
+    font-weight:600;
+    color:#3b3bbf;
+}
+
+.navbar ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+.navbar ul li a{
+    text-decoration:none;
+    font-size:15px;
+    color:#333;
+    font-weight:500;
+    padding:8px 16px;
+    border-radius:12px;
+    transition:0.25s;
+}
+
+.navbar ul li a:hover{
+    background:#6d6dff;
+    color:white;
+}
+
+/* ======== CONTAINER ======== */
+.container{
+    max-width:1100px;
+    margin:130px auto;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
+    padding:35px 40px;
+    border-radius:20px;
+    border:2px solid rgba(109,109,255,0.4);
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* ======== JUDUL ======== */
+h2{
+    margin-top:0;
+    color:#3b3bbf;
+    font-size:24px;
+    font-weight:700;
+    text-align:center;
+}
+
+/* ======== FORM ======== */
+label{
+    font-weight:600;
+    margin-bottom:6px;
+    display:block;
+}
+
+select, input{
+    width:100%;
+    padding:10px 14px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-bottom:20px;
+}
+
+/* ======== TABEL ======== */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#6d6dff;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #eee;
+}
+
+tr:hover{
+    background:#f4f6ff;
+}
+
+/* ======== INPUT NILAI ======== */
+.nilai-input{
+    width:70px;
+    text-align:center;
+    padding:6px;
+    border-radius:8px;
+}
+
+/* ======== BUTTON ======== */
+button{
+    padding:8px 14px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    color:white;
+    font-weight:500;
+    background:#6d6dff;
+}
+
+button:hover{
+    opacity:0.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">SIAKAD | DOSEN</div>
+    <ul>
+        <li><a href="dosen-inputnilai.html">Input Nilai</a></li>
+        <li><a href="dosen-uploadrps.html">Upload RPS</a></li>
+        <li><a href="dosen-profil.html">Profil</a></li>
+        <li><a href="dosen-dashboard.html">Logout</a></li>
+    </ul>
+</div>
+
+<div class="container">
+    <h2>Input Nilai Mahasiswa</h2>
+
+    <label>Pilih Mata Kuliah</label>
+    <select id="pilihMK" onchange="loadMahasiswa()"></select>
+
+    <table>
+        <thead>
+            <tr>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Nilai</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tabelNilai"></tbody>
+    </table>
+</div>
+
+<script>
+/* =====================
+   AMBIL DATA
+===================== */
+const profilDosen = JSON.parse(localStorage.getItem("profilDosen"));
+const dataKRS = JSON.parse(localStorage.getItem("dataKRS")) || [];
+let dataNilai = JSON.parse(localStorage.getItem("dataNilai")) || [];
+
+/* =====================
+   ISI MK DOSEN
+===================== */
+const pilihMK = document.getElementById("pilihMK");
+profilDosen.matkul.forEach(mk=>{
+    pilihMK.innerHTML += `<option value="${mk}">${mk}</option>`;
+});
+
+/* =====================
+   LOAD MAHASISWA
+===================== */
+function loadMahasiswa(){
+    const mk = pilihMK.value;
+    const tbody = document.getElementById("tabelNilai");
+    tbody.innerHTML = "";
+
+    dataKRS.forEach(mhs=>{
+        if(mhs.krs.includes(mk)){
+            tbody.innerHTML += `
+                <tr>
+                    <td>${mhs.nim}</td>
+                    <td>${mhs.nama}</td>
+                    <td>
+                        <input class="nilai-input" id="n-${mhs.nim}" placeholder="A/B/C">
+                    </td>
+                    <td>
+                        <button onclick="simpanNilai('${mhs.nim}','${mk}')">Simpan</button>
+                    </td>
+                </tr>
+            `;
+        }
+    });
+}
+
+/* =====================
+   SIMPAN NILAI
+===================== */
+function simpanNilai(nim, mk){
+    const nilai = document.getElementById(`n-${nim}`).value;
+
+    dataNilai.push({ nim, mk, nilai });
+    localStorage.setItem("dataNilai", JSON.stringify(dataNilai));
+
+    alert("Nilai berhasil disimpan");
+}
+
+loadMahasiswa();
+</script>
+
+</body>
+</html>

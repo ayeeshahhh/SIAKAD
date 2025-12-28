@@ -1,0 +1,164 @@
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Mahasiswa</title>
+    <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f6f9;
+                margin: 0;
+                padding-top: 120px;   /* biar isi turun */
+            }
+
+            .navbar{  
+                width:100%;
+                padding:15px 25px;
+                background:rgba(255,255,255,0.7);
+                backdrop-filter:blur(8px);
+                display:flex;
+                justify-content:center;
+                gap:300px;
+                align-items:center;
+                position:fixed;
+                top:0;
+                left:0;
+                z-index:1000;
+                border-bottom:2px solid rgba(109,109,255,0.25);
+            }
+
+            .navbar .logo{
+                font-size:22px;
+                font-weight:600;
+                color:#3b3bbf;
+            }
+
+            .navbar ul{
+                list-style:none;
+                display:flex;
+                gap:25px;
+            }
+
+            .navbar ul li a{
+                text-decoration:none;
+                font-size:15px;
+                color:#333;
+                font-weight:500;
+                padding:8px 16px;
+                border-radius:12px;
+                transition:0.25s;
+            }
+
+            .navbar ul li a:hover{
+                background:#6d6dff;
+                color:white;
+            }
+
+            .container {
+                margin: 20px auto 40px;
+                max-width: 900px;
+                background: white;
+                padding: 25px;
+                border-radius: 15px;
+                box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+            }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-header img {
+            width: 140px;
+            height: 140px;
+            border-radius: 10%;
+            object-fit: cover;
+            border: 3px solid #ddd;
+        }
+
+        .profile-data {
+            flex: 1;
+        }
+
+        .profile-data p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .menu-buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .menu-buttons a {
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .menu-buttons a:hover {
+            background: #0056b3;
+        }
+    </style>
+    </head>
+    <body>
+
+    <div class="navbar">
+        <div class="logo">SIAKAD</div>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="KRS.html">KRS</a></li>
+            <li><a href="KHS.html">KHS</a></li>
+            <li><a href="RPS.html">RPS</a></li>
+            <li><a href="edit-profil.html">Profile</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h2>Profil Mahasiswa</h2>
+
+        <div class="profile-header">
+            <img src="FOTO_MHS.jpg" id="foto-preview">
+            <div class="profile-data">
+                <p><strong>Nama:</strong> <span id="nama"></span></p>
+                <p><strong>NIM:</strong> <span id="nim"></span></p>
+                <p><strong>Program Studi:</strong> <span id="prodi"></span></p>
+                <p><strong>Nomor HP:</strong> <span id="nohp"></span></p>
+                <p><strong>Email:</strong> <span id="email"></span></p>
+            </div>
+        </div>
+
+        <div class="menu-buttons">
+            <a href="edit-profil.html">Edit Profil</a>
+        </div>
+    </div>
+
+    <script>
+    let data = JSON.parse(localStorage.getItem("profilMahasiswa")) || {};
+
+    document.getElementById("nama").innerText   = data.nama   || "-";
+    document.getElementById("nim").innerText    = data.nim    || "-";
+    document.getElementById("prodi").innerText  = data.prodi  || "-";
+    document.getElementById("nohp").innerText = data.nohp || "-";
+    document.getElementById("email").innerText  = data.email  || "-";
+
+    if (data.foto) {
+        document.getElementById("foto-preview").src = data.foto;
+    }
+    </script>
+
+    </body>
+    </html>

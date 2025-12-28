@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Profil Dosen</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding-top: 120px;
+}
+
+.navbar{  
+    width:100%;
+    padding:15px 25px;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(8px);
+    display:flex;
+    justify-content:center;
+    gap:300px;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    border-bottom:2px solid rgba(109,109,255,0.25);
+}
+
+.navbar .logo{
+    font-size:22px;
+    font-weight:600;
+    color:#3b3bbf;
+}
+
+.navbar ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+.navbar ul li a{
+    text-decoration:none;
+    font-size:15px;
+    color:#333;
+    font-weight:500;
+    padding:8px 16px;
+    border-radius:12px;
+    transition:0.25s;
+}
+
+.navbar ul li a:hover{
+    background:#6d6dff;
+    color:white;
+}
+
+.container {
+    margin: 20px auto 40px;
+    max-width: 900px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-header img {
+    width: 140px;
+    height: 140px;
+    border-radius: 10%;
+    object-fit: cover;
+    border: 3px solid #ddd;
+}
+
+.profile-data {
+    flex: 1;
+}
+
+.profile-data label {
+    font-weight: bold;
+}
+
+.profile-data input,
+.profile-data select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.menu-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.menu-buttons button {
+    padding: 12px 25px;
+    border-radius: 10px;
+    background: #007bff;
+    color: white;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-buttons button:hover {
+    background: #0056b3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">SIAKAD | DOSEN</div>
+    <ul>
+        <li><a href="dosen-inputnilai.html">Input Nilai</a></li>
+        <li><a href="dosen-uploadrps.html">Upload RPS</a></li>
+        <li><a href="dosen-profil.html">Profil</a></li>
+        <li><a href="dosen-dashboard.html">Logout</a></li>
+    </ul>
+</div>
+
+<!-- CARD PROFIL -->
+<div class="container">
+    <h2>Profil Dosen</h2>
+
+    <div class="profile-header">
+        <img src="https://via.placeholder.com/150" alt="Foto Dosen">
+
+        <div class="profile-data">
+            <label>NIDN</label>
+            <input id="nidn" placeholder="Masukkan NIDN">
+
+            <label>Nama Dosen</label>
+            <input id="nama" placeholder="Masukkan nama dosen">
+
+            <label>Mata Kuliah Diampu</label>
+            <select id="matkul" multiple>
+                <option value="PID">Pemrograman Internet Dasar</option>
+                <option value="IMK">Interaksi Manusia & Komputer</option>
+                <option value="RPL">Rekayasa Perangkat Lunak</option>
+                <option value="PBO">Pemrograman Berbasis Objek</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="menu-buttons">
+        <button onclick="simpanProfil()">Simpan Profil</button>
+    </div>
+</div>
+
+<script>
+function simpanProfil(){
+    const data = {
+        nidn: nidn.value,
+        nama: nama.value,
+        matkul: Array.from(matkul.selectedOptions).map(o=>o.value)
+    };
+
+    localStorage.setItem("dataDosen", JSON.stringify(data));
+    alert("Profil dosen berhasil disimpan");
+}
+
+// load otomatis
+const d = JSON.parse(localStorage.getItem("dataDosen"));
+if(d){
+    nidn.value = d.nidn;
+    nama.value = d.nama;
+    Array.from(matkul.options).forEach(o=>{
+        if(d.matkul.includes(o.value)) o.selected = true;
+    });
+}
+</script>
+
+</body>
+</html>

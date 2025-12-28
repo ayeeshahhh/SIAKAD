@@ -1,0 +1,68 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengisian KRS</title>
+    <link rel="stylesheet" href="style3.css" />
+
+    </head>
+    <body>
+    <div class="navbar">
+        <div class="logo">SIAKAD</div>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="KRS.html">KRS</a></li>
+            <li><a href="KHS.html">KHS</a></li>
+            <li><a href="RPS.html">RPS</a></li>
+            <li><a href="edit-profil.html">Profile</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+    <h2>Form Pengisian KRS</h2>
+
+
+    <div class="add-box">
+    <label>Pilih Mata Kuliah</label>
+    <select id="mkSelect">
+        <option value="">-- Pilih Mata Kuliah --</option>
+        <option value="PID|Pemrograman Internet Dasar|3">Pemrograman Internet Dasar (3 SKS)</option>
+        <option value="PPID|Prak. Pemrograman Internet Dasar|1">Prak. Pemrograman Internet Dasar (1 SKS)</option>
+        <option value="IMK|Interaksi Manusia dan Komputer|3">Interaksi Manusia dan Komputer (3 SKS)</option>
+        <option value="RPL|Rekayasa Perangkat Lunak|3">Rekayasa Perangkat Lunak (3 SKS)</option>
+        <option value="PJKD|Prak. Komunikasi Jaringan & Data Komputer|1">Prak. Komunikasi Jaringan & Data Komputer (1 SKS)</option>
+        <option value="JKD|Komunikasi Jaringan & Data Komputer|3">Komunikasi Jaringan & Data Komputer (3 SKS)</option>
+        <option value="PBO|Pemrograman Berbasis Objek|3">Pemrograman Berbasis Objek (3 SKS)</option>
+        <option value="PPBO|Prak. Pemrograman Berbasis Objek|1">Prak. Pemrograman Berbasis Objek (1 SKS)</option>
+        <option value="ADDS|Analisis Data dan Desain Sistem|3">Analisis Data dan Desain Sistem (3 SKS)</option>
+        <option value="KM|Kemuhammadiyahan|2">Kemuhammadiyahan (2 SKS)</option>
+    </select>
+    <button class="btn-add" onclick="addMK()">Tambah</button>
+    </div>
+
+
+    <table class="krs-table" id="krsTable">
+        <thead>
+            <tr>
+                <th>Kode MK</th>
+                <th>Nama Mata Kuliah</th>
+                <th>SKS</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="krsBody"></tbody>
+    </table>
+
+
+    <div class="total-sks">Total SKS: <span id="totalSks">0</span></div>
+        <button class="btn-download" onclick="downloadPDF()">Cetak / Download KRS (PDF)</button>
+        <button class="btn-save" onclick="saveKRS()">Simpan KRS</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable"></script>
+    <script src="KRS.js"></script>
+    </body>
+    </html>

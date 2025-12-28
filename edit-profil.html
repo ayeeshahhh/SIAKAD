@@ -1,0 +1,220 @@
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Profil Mahasiswa</title>
+        <link rel="stylesheet" href="style3.css" />
+        <style>
+          
+            .profile-container{
+                max-width:800px;
+                margin:140px auto 40px;
+                background:rgba(255,255,255,0.75);
+                backdrop-filter:blur(10px);
+                padding:30px;
+                border-radius:20px;
+                border:2px solid rgba(109,109,255,0.4);
+                box-shadow:0 8px 25px rgba(0,0,0,0.15);
+            }
+
+            .profile-title{
+                color:#3b3bbf;
+                font-size:26px;
+                margin-bottom:20px;
+                text-align:center;
+                font-weight:600;
+            }
+
+            .profile-flex{
+                display:flex;
+                gap:30px;
+                align-items:flex-start;
+            }
+
+            .photo-box{
+                width:170px;
+                height:170px;
+                border-radius:20px;
+                overflow:hidden;
+                border:2px solid rgba(109,109,255,0.4);
+                background:#f3f3f3;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+            }
+
+            .photo-box img{
+                width:100%;
+                height:100%;
+                object-fit:cover;
+            }
+
+           label{
+            font-size:14px;
+            font-weight:500;
+            display:block;
+            text-align:left;
+            margin-bottom:5px;
+            color:#333;
+            }
+
+            .input-box{
+            width:100%;
+            margin-bottom:18px;
+            border: 1px solid #ccc;
+            border-radius:12px;
+            overflow:hidden;
+            }
+
+            .input-box input{
+            width:100%;
+            padding:12px;
+            border:none;
+            outline:none;
+            font-size:14px;
+            background:rgba(255,255,255,0.9);
+            }
+
+            .input-box input:focus{
+                background:white;
+                box-shadow:0 0 0 2px #6d6dff;
+                border-radius:12px;
+            }
+
+
+            .btn-save{
+                margin-top:20px;
+                width:100%;
+                padding:12px;
+                background:#6d6dff;
+                border:none;
+                color:white;
+                border-radius:12px;
+                cursor:pointer;
+                font-size:15px;
+                transition:0.25s;
+            }
+
+            .btn-save:hover{
+                background:#5656ff;
+            }
+
+            .upload-btn{
+                margin-top:10px;
+                padding:8px 12px;
+                background:#1e88e5;
+                color:white;
+                border:none;
+                border-radius:8px;
+                cursor:pointer;
+            }
+        </style>
+    </head>
+    <body>
+
+        
+        <div class="navbar">
+            <div class="logo">SIAKAD</div>
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="KRS.html">KRS</a></li>
+                <li><a href="#">KHS</a></li>
+                <li><a href="RPS.html">RPS</a></li>
+                <li><a href="profil.html" class="active">Profile</a></li>
+            </ul>
+        </div>
+
+        <div class="profile-container">
+            <div class="profile-title">Profil Mahasiswa</div>
+
+            <div class="profile-flex">
+                <!-- FOTO -->
+                <div>
+                    <div class="photo-box" id="photoPreview"><span>Belum ada foto</span></div>
+                    <input type="file" id="uploadPhoto" accept="image/*" style="display:none" />
+                    <button class="upload-btn" onclick="document.getElementById('uploadPhoto').click()">Upload Foto</button>
+                </div>
+
+                
+                <div style="flex:1;">
+                    <label>Nama Lengkap</label>
+                    <div class="input-box">
+                        <input type="text" id="nama" placeholder="Masukkan nama" />
+                    </div>
+                    <label>NIM</label>
+                    <div class="input-box">
+                        <input type="text" id="nim" placeholder="Masukkan NIM" />
+                    </div>
+                    <label>Program Studi</label>
+                    <div class="input-box">
+                        <input type="text" id="prodi" placeholder="Masukkan prodi" />
+                    </div>
+                    <label>Email</label>
+                    <div class="input-box">
+                        <input type="email" id="email" placeholder="Masukkan email" />
+                    </div>
+                    <label>Nomor HP</label>
+                    <div class="input-box">
+                        <input type="text" id="nohp" placeholder="Masukkan nomor HP" />
+                    </div>
+
+                    <button class="btn-save" onclick="simpanProfil()">Simpan Profil</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            
+        // Auto-load data profil saat halaman dibuka
+        window.onload = function(){
+            const data = JSON.parse(localStorage.getItem('profilMahasiswa')) || {};
+
+            if(data.nama) document.getElementById('nama').value = data.nama;
+            if(data.nim) document.getElementById('nim').value = data.nim;
+            if(data.prodi) document.getElementById('prodi').value = data.prodi;
+            if(data.email) document.getElementById('email').value = data.email;
+            if(data.nohp) document.getElementById('nohp').value = data.nohp;
+
+            if(data.foto){
+                document.getElementById('photoPreview').innerHTML = `<img src="${data.foto}">`;
+            }
+        };
+
+
+        // Upload foto
+        document.getElementById('uploadPhoto').addEventListener('change', function(){
+            const file = this.files[0];
+            if(!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e){
+                document.getElementById('photoPreview').innerHTML = `<img src="${e.target.result}">`;
+                localStorage.setItem('fotoMahasiswa', e.target.result);
+            }
+            reader.readAsDataURL(file);
+        });
+
+
+        // Tombol SIMPAN PROFIL yang benar
+        function simpanProfil() {
+
+            const data = {
+                nama: document.getElementById('nama').value,
+                nim: document.getElementById('nim').value,
+                prodi: document.getElementById('prodi').value,
+                email: document.getElementById('email').value,
+                nohp: document.getElementById('nohp').value,
+                foto: localStorage.getItem('fotoMahasiswa') || ""
+            };
+
+            localStorage.setItem("profilMahasiswa", JSON.stringify(data));
+
+            // Pindah ke halaman sukses
+            window.location.href = "profil-sukses.html";
+        }
+        
+        </script> 
+
+    </body>
+    </html>

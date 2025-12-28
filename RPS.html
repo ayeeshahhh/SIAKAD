@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar RPS Mata Kuliah</title>
+
+    <!-- CSS UTAMA -->
+    <link rel="stylesheet" href="style4.css" />
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="navbar">
+        <div class="logo">SIAKAD</div>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="KRS.html">KRS</a></li>
+            <li><a href="KHS.html">KHS</a></li>
+            <li><a href="RPS.html" class="active">RPS</a></li>
+            <li><a href="profil-sukses.html">Profil</a></li>
+        </ul>
+    </div>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+        <h2>Daftar RPS Mata Kuliah</h2>
+        <p>Klik mata kuliah untuk melihat daftar materi serta opsi cetak atau download PDF.</p>
+
+        <!-- ===== BUTTON GLOBAL ===== -->
+        <div class="rps-buttons">
+            <button onclick="window.print()" class="btn-print">
+                Cetak Semua RPS
+            </button>
+            <button onclick="downloadSemuaRPS()" class="btn-download">
+                Download Semua RPS (PDF)
+            </button>
+        </div>
+
+        <!-- ===== LIST RPS ===== -->
+        <div id="rpsList" class="rps-list"></div>
+    </div>
+
+    <!-- ===== LIBRARY PDF (WAJIB URUTANNYA) ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- ===== SCRIPT RPS ===== -->
+    <script src="RPS.js"></script>
+
+</body>
+</html>
