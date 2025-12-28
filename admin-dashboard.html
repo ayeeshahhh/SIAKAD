@@ -1,0 +1,190 @@
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+
+    <style>
+    /* ======== GLOBAL ======== */
+    body{
+        margin:0;
+        font-family:"Poppins", sans-serif;
+        background:url("gambar1.png") center/cover no-repeat fixed;
+    }
+
+    /* ======== NAVBAR ======== */
+    .navbar{
+        width:100%;
+        padding:15px 40px;
+        background:rgba(255,255,255,0.7);
+        backdrop-filter:blur(8px);
+        display:flex;
+        justify-content:center;
+        gap:300px;
+        align-items:center;
+        position:fixed;
+        top:0;
+        left:0;
+        z-index:1000;
+        border-bottom:2px solid rgba(109,109,255,0.25);
+    }
+
+    .navbar .logo{
+        font-size:22px;
+        font-weight:600;
+        color:#3b3bbf;
+    }
+
+    .navbar ul{
+        list-style:none;
+        display:flex;
+        gap:25px;
+    }
+
+    .navbar ul li a{
+        text-decoration:none;
+        font-size:15px;
+        color:#333;
+        font-weight:500;
+        padding:8px 16px;
+        border-radius:12px;
+        transition:0.25s;
+    }
+
+    .navbar ul li a:hover{
+        background:#6d6dff;
+        color:white;
+    }
+
+    /* ======== CONTAINER ======== */
+    .container{
+        max-width:1100px;
+        margin:130px auto;
+        background:rgba(255,255,255,0.75);
+        backdrop-filter:blur(10px);
+        padding:35px 40px;
+        border-radius:20px;
+        border:2px solid rgba(109,109,255,0.4);
+        box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    /* ======== JUDUL ======== */
+    h2{
+        text-align:center;
+        color:#3b3bbf;
+        margin-bottom:25px;
+    }
+
+    /* ======== CARD GRID ======== */
+    .card-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+        gap:20px;
+    }
+
+    .admin-card{
+        background:white;
+        border-radius:16px;
+        padding:25px;
+        text-align:center;
+        box-shadow:0 6px 14px rgba(0,0,0,0.08);
+        transition:0.25s;
+    }
+
+    .admin-card:hover{
+        transform:translateY(-6px);
+        box-shadow:0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .admin-card h3{
+        margin-top:0;
+        color:#3b3bbf;
+    }
+
+    .admin-card p{
+        font-size:14px;
+        color:#555;
+    }
+
+    .admin-card a{
+        display:inline-block;
+        margin-top:15px;
+        padding:10px 20px;
+        background:#6d6dff;
+        color:white;
+        border-radius:10px;
+        text-decoration:none;
+        font-weight:500;
+    }
+
+    .admin-card a:hover{
+        opacity:0.85;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <div class="navbar">
+        <div class="logo">SIAKAD | ADMIN</div>
+        <ul>
+            <li><a href="admin-dashboard.html">Dashboard</a></li>
+            <li><a href="kelola-users.html">Kelola Users</a></li>
+            <li><a href="assign-dosen.html">Assign Dosen</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </div>
+
+    </div>
+
+    <div class="container">
+        
+        <h2>👋 Selamat Datang, Admin</h2>
+        <p>Kelola sistem akademik dengan mudah dan terintegrasi.</p>
+
+        
+        <div class="card-grid">
+            <div class="stat-card">
+                <h3 id="totalDosen">0</h3>
+                <p>Total Dosen</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="totalMahasiswa">0</h3>
+                <p>Total Mahasiswa</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="totalUsers">0</h3>
+                <p>Total Users Online</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="totalMK">0</h3>
+                <p>Total Mata Kuliah</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const dataMahasiswa = JSON.parse(localStorage.getItem("dataMahasiswa")) || [];
+        const profilDosen = JSON.parse(localStorage.getItem("profilDosen")) || [];
+        const dataKRS = JSON.parse(localStorage.getItem("dataKRS")) || [];
+
+        // simulasi user online (bisa dikembangkan login)
+        const usersOnline = JSON.parse(localStorage.getItem("usersOnline")) || [];
+
+
+        document.getElementById("totalMahasiswa").innerText = dataMahasiswa.length;
+        document.getElementById("totalDosen").innerText = profilDosen.length;
+        document.getElementById("totalUsers").innerText = usersOnline.length;
+
+    
+        const mkSet = new Set();
+        dataKRS.forEach(mhs => {
+            mhs.krs.forEach(mk => mkSet.add(mk.kode));
+        });
+        document.getElementById("totalMK").innerText = mkSet.size;
+    </script>
+    </body>
+</html>

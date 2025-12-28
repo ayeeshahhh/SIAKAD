@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAKAD Admin | Users Management</title>
+
+    <style>
+   
+    body{
+        margin:0;
+        font-family:"Poppins", sans-serif;
+        background:url("gambar1.png") center/cover no-repeat fixed;
+    }
+
+   
+    .navbar{
+        width:100%;
+        padding:15px 40px;
+        background:rgba(255,255,255,0.75);
+        backdrop-filter:blur(8px);
+        display:flex;
+        justify-content:center;
+        gap:300px;
+        align-items:center;
+        position:fixed;
+        top:0;
+        left:0;
+        z-index:1000;
+        border-bottom:2px solid rgba(109,109,255,0.25);
+    }
+
+    .navbar .logo{
+        font-size:22px;
+        font-weight:600;
+        color:#3b3bbf;
+    }
+
+    .navbar ul{
+        list-style:none;
+        display:flex;
+        gap:25px;
+    }
+
+    .navbar ul li a{
+        text-decoration:none;
+        font-size:15px;
+        color:#333;
+        font-weight:500;
+        padding:8px 16px;
+        border-radius:12px;
+        transition:.25s;
+    }
+
+    .navbar ul li a:hover{
+        background:#6d6dff;
+        color:white;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container{
+        max-width:1150px;
+        margin:140px auto;
+        background:rgba(255,255,255,0.82);
+        backdrop-filter:blur(10px);
+        padding:35px 40px;
+        border-radius:20px;
+        border:2px solid rgba(109,109,255,0.4);
+        box-shadow:0 10px 30px rgba(0,0,0,.15);
+    }
+
+    h2{
+        text-align:center;
+        color:#3b3bbf;
+        margin-bottom:8px;
+    }
+
+    .subtitle{
+        text-align:center;
+        color:#555;
+        margin-bottom:30px;
+    }
+
+   
+    table{
+        width:100%;
+        border-collapse:separate;
+        border-spacing:0 14px;
+    }
+
+    thead th{
+        text-align:left;
+        padding:12px 14px;
+        font-size:14px;
+        color:#3b3bbf;
+    }
+
+    tbody tr{
+        background:white;
+        box-shadow:0 6px 14px rgba(0,0,0,.08);
+    }
+
+    tbody td{
+        padding:14px;
+        font-size:14px;
+        color:#333;
+    }
+
+    tbody tr td:first-child{
+        border-radius:12px 0 0 12px;
+    }
+    tbody tr td:last-child{
+        border-radius:0 12px 12px 0;
+    }
+
+    
+    .badge{
+        padding:6px 12px;
+        border-radius:10px;
+        font-size:12px;
+        font-weight:600;
+        color:white;
+    }
+    .admin{background:#6d6dff;}
+    .dosen{background:#28a745;}
+    .mahasiswa{background:#ff9800;}
+
+    .online{color:#28a745;font-weight:600;}
+    .offline{color:#dc3545;font-weight:600;}
+
+    
+    .btn{
+        border:none;
+        padding:7px 10px;
+        margin:2px;
+        border-radius:8px;
+        cursor:pointer;
+        font-size:13px;
+    }
+    .view{background:#17a2b8;color:white;}
+    .edit{background:#ffc107;color:#333;}
+    .delete{background:#dc3545;color:white;}
+    .assign{background:#6d6dff;color:white;}
+    .btn:hover{opacity:.85;}
+    </style>
+    </head>
+
+    <body>
+
+    <nav class="navbar">
+        <div class="logo">SIAKAD Admin</div>
+        <ul>
+            <li><a href="admin-dashboard.html">Dashboard</a></li>
+            <li><a href="kelola-users.html">Kelola Users</a></li>
+            <li><a href="assign-dosen.html">Assign Dosen</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>Users Management</h2>
+        <p class="subtitle">Kelola seluruh pengguna sistem SIAKAD</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>NPM / NIDN</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+        </table>
+    </div>
+
+    <script>
+    
+    const tbody = document.getElementById("usersBody");
+
+    fetch("http://localhost/api/users")
+        .then(res => res.json())
+        .then(users => renderUsers(users))
+        .catch(err => console.error("Gagal ambil data:", err));
+
+    function renderUsers(users){
+        tbody.innerHTML = "";
+
+        users.forEach((u, i) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${i+1}</td>
+                <td>${u.nama}</td>
+                <td>${u.nomor_induk}</td>
+                <td>${u.email}</td>
+                <td><span class="badge ${u.role}">${u.role.toUpperCase()}</span></td>
+                <td class="${u.status}">${u.status.toUpperCase()}</td>
+                <td>
+                    <button class="btn view" onclick="viewUser(${u.id})">👁</button>
+                    <button class="btn edit" onclick="editUser(${u.id})">✏</button>
+                    <button class="btn delete" onclick="deleteUser(${u.id})">🗑</button>
+                    ${u.role === "mahasiswa"
+                        ? `<button class="btn assign" onclick="assignDosen(${u.id})">🎓</button>`
+                        : ""}
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+   
+    function deleteUser(id){
+        if(!confirm("Yakin hapus user ini?")) return;
+
+        fetch(`http://localhost/api/users/${id}`,{
+            method:"DELETE"
+        })
+        .then(res => {
+            if(!res.ok) throw new Error("Gagal hapus");
+            location.reload();
+        })
+        .catch(err => alert("Gagal menghapus user"));
+    }
+
+    function viewUser(id){
+        location.href = `detail-user.html?id=${id}`;
+    }
+
+    function editUser(id){
+        location.href = `edit-user.html?id=${id}`;
+    }
+
+    function assignDosen(id){
+        location.href = `assign-dosen.html?user=${id}`;
+    }
+    </script>
+
+    </body>
+</html>
